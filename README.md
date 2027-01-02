@@ -43,7 +43,9 @@ For a QRL Web3 Wallet `qrl-wallet-backup-YYYY-MM-DD.json` backup (format 0.1.1),
 
 ## Transaction signing and Latch compatibility
 
-Transactions are signed over the 64-byte Keccak-512 digest that go-qrl requires, using `@theqrl/web3-qrl-accounts` 6.0.0. Version 1.x of that library signs and verifies the earlier 32-byte Keccak-256 digest: its transactions are not valid under the current rules, and it rejects replies from a Latch signer built with 6.0.0. Keep Zond Gateway and Latch on the same major version of the library. Transaction hashes returned by the node are 64 bytes.
+Transactions are signed over the 64-byte Keccak-512 digest that go-qrl requires, using `@theqrl/web3-qrl-accounts` 7.0.0. Version 1.x of that library signs and verifies the earlier 32-byte Keccak-256 digest: its transactions are not valid under the current rules, and it rejects replies from a current Latch signer.
+
+Keep Zond Gateway and Latch on the same major version of `@theqrl/web3-qrl-accounts` and `@theqrl/wallet.js`. From 7.x both derive the ML-DSA-87 key seed as `SHAKE256(descriptor ‖ seed, 32)`, so a seed gives a different address than under 6.x, and a 6.x Latch signs from an address this version does not expect. Pair this version with Latch v0.1.0 or later, which uses the same 7.x libraries. Transaction hashes returned by the node are 64 bytes.
 
 The transaction hash shown and stored by Zond Gateway is computed locally from the signed bytes. The hash the RPC endpoint returns is only compared with it.
 
